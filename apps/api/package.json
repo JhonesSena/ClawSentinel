@@ -13,7 +13,7 @@
   "dependencies": {
     "@clawsentinel/core": "0.1.0",
     "@fastify/cors": "^10.0.0",
-    "dotenv": "^16.4.5",
+    "dotenv": "^17.4.2",
     "fastify": "^5.0.0",
     "mysql2": "^3.11.3",
     "zod": "^3.23.8"
