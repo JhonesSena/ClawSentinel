@@ -1,0 +1,21 @@
+{
+  "name": "clawsentinel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source control plane, observability, cost governance and safety for OpenClaw agents.",
+  "author": "JhonesSena",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev:api": "npm run dev --workspace @clawsentinel/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

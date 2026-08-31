@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="ClawSentinel operational dashboard for OpenClaw agents." />
+  <title>ClawSentinel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="shield">CS</span>
+        <div><strong>ClawSentinel</strong><small>Agent Control Plane</small></div>
+      </div>
+      <nav>
+        <a class="active" href="#">Overview</a>
+        <a href="#agents">Agents</a>
+        <a href="#events">Timeline</a>
+        <a href="#approvals">Approvals</a>
+        <a href="#security">Security</a>
+      </nav>
+      <div class="author">Built by <strong>JhonesSena</strong></div>
+    </aside>
+
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">OPENCLAW CONTROL PLANE</p>
+          <h1>Operational Overview</h1>
+          <p class="sub">Observe. Govern. Protect.</p>
+        </div>
+        <div id="health" class="pill">checking API…</div>
+      </header>
+
+      <section class="stats" id="stats">
+        <article><span>Agents</span><strong id="s-agents">—</strong><small>registered</small></article>
+        <article><span>Online</span><strong id="s-online">—</strong><small>runtime</small></article>
+        <article><span>Fallbacks</span><strong id="s-fallbacks">—</strong><small>model drift</small></article>
+        <article><span>Approvals</span><strong id="s-approvals">—</strong><small>pending</small></article>
+      </section>
+
+      <section class="panel" id="agents">
+        <div class="panel-head"><div><p class="eyebrow">REGISTRY + RUNTIME</p><h2>Agents</h2></div><button id="refresh">Refresh</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Agent</th><th>Business</th><th>OpenClaw</th><th>Configured model</th><th>Effective model</th><th>Control</th></tr></thead>
+            <tbody id="agentRows"><tr><td colspan="6" class="empty">Configure an API key to load agents.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid-two">
+        <article class="panel" id="events">
+          <div class="panel-head"><div><p class="eyebrow">AUDIT LEDGER</p><h2>Recent events</h2></div></div>
+          <div id="eventList" class="timeline"><p class="empty">No events loaded.</p></div>
+        </article>
+        <article class="panel" id="approvals">
+          <div class="panel-head"><div><p class="eyebrow">ENFORCEMENT</p><h2>Pending approvals</h2></div></div>
+          <div id="approvalList" class="approval-list"><p class="empty">No approvals loaded.</p></div>
+        </article>
+      </section>
+
+      <section class="panel security-card" id="security">
+        <p class="eyebrow">SECURITY PRINCIPLE</p>
+        <h2>Metadata first. Secrets never.</h2>
+        <p>ClawSentinel should store SecretRefs, fingerprints, costs and operational metadata — not raw API keys or full sensitive payloads.</p>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="keyDialog">
+    <form method="dialog">
+      <h3>Connect dashboard</h3>
+      <p>Enter the local ClawSentinel API key. It is stored only in this browser's localStorage.</p>
+      <input id="apiKey" type="password" autocomplete="off" placeholder="CLAW_SENTINEL_API_KEY" />
+      <div class="actions"><button value="cancel" class="secondary">Cancel</button><button id="saveKey" value="default">Save</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

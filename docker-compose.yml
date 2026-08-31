@@ -1,0 +1,58 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-clawsentinel}
+      MYSQL_USER: ${MYSQL_USER:-clawsentinel}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-app-password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-root-password}
+    ports:
+      - "3307:3306"
+    volumes:
+      - clawsentinel_mysql:/var/lib/mysql
+      - ./infra/mysql/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-change-root-password}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      CLAW_SENTINEL_PORT: 8080
+      CLAW_SENTINEL_HOST: 0.0.0.0
+      CLAW_SENTINEL_API_KEY: ${CLAW_SENTINEL_API_KEY:-change-me-now}
+      CLAW_SENTINEL_LOG_LEVEL: ${CLAW_SENTINEL_LOG_LEVEL:-info}
+      CLAW_SENTINEL_TELEMETRY_MODE: ${CLAW_SENTINEL_TELEMETRY_MODE:-metadata}
+      CLAW_SENTINEL_REPEAT_LIMIT: ${CLAW_SENTINEL_REPEAT_LIMIT:-5}
+      CLAW_SENTINEL_REPEAT_WINDOW_SECONDS: ${CLAW_SENTINEL_REPEAT_WINDOW_SECONDS:-60}
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-clawsentinel}
+      MYSQL_USER: ${MYSQL_USER:-clawsentinel}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-app-password}
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  dashboard:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    volumes:
+      - ./apps/dashboard:/usr/share/nginx/html:ro
+      - ./apps/dashboard/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api
+
+volumes:
+  clawsentinel_mysql:
