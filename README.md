@@ -11,6 +11,8 @@
 [![OpenClaw](https://img.shields.io/badge/OpenClaw-observability-6f42c1.svg)](#openclaw-integration)
 [![Made by JhonesSena](https://img.shields.io/badge/made%20by-JhonesSena-111111.svg)](https://github.com/JhonesSena)
 
+![ClawSentinel](img/ii.jpg)
+
 **Know who did what, when, with which model/tool, how much it cost, and whether it should have been allowed.**
 
 [Português (Brasil)](README.pt-BR.md) · [Architecture](docs/architecture.md) · [Existing DB integration](docs/integration-existing-database.md) · [Security](SECURITY.md) · [Roadmap](ROADMAP.md)

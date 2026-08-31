@@ -7,3 +7,4 @@
 - Conclusão: Não existem senhas reais, chaves de API ou tokens sensíveis expostos no código no momento.
 - Verificado o arquivo `.gitignore` para orientar sobre quais pastas/arquivos subir ao Git para tornar o projeto público (as pastas do código-fonte e documentação estão seguras e liberadas, enquanto dependências e senhas reais locais ficam de fora).
 - Inicializado o repositório Git local, feito commit de todos os arquivos e realizado push para o repositório remoto `https://github.com/JhonesSena/ClawSentinel`.
+- Adicionada a imagem de apresentação `ii.jpg` no topo dos arquivos `README.md` e `README.pt-BR.md`, e enviado as atualizações para o repositório.
